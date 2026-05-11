@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ملخص التسيير المحاسبي والمالي — الوحدات 11 إلى 14</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f2027 100%);
+  font-family:'Cairo','Segoe UI',sans-serif;direction:rtl;padding-bottom:50px;
+}
+.header{background:linear-gradient(135deg,rgba(0,0,0,.7),rgba(0,0,0,.4));border-bottom:2px solid rgba(251,191,36,.4);padding:22px 20px 14px;text-align:center;}
+.header .badge{font-size:11px;color:#fbbf24;letter-spacing:3px;margin-bottom:6px;}
+.header h1{color:#fff;font-size:22px;font-weight:800;text-shadow:0 2px 12px rgba(251,191,36,.4);margin-bottom:3px;}
+.header .sub{color:#94a3b8;font-size:12px;}
+.tabs{display:flex;gap:7px;padding:14px 14px 0;justify-content:center;flex-wrap:wrap;}
+.tab{padding:9px 14px;border-radius:30px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07);color:#94a3b8;transition:all .3s;font-family:inherit;display:flex;align-items:center;gap:5px;}
+.tab:hover{transform:translateY(-2px);}
+.tab.active{color:#fff;border:none;}
+.content{max-width:820px;margin:14px auto;padding:0 14px;}
+.panel{display:none;}.panel.active{display:block;}
+/* LESSON HEADER */
+.lhead{border-radius:18px;padding:24px 20px;margin-bottom:14px;position:relative;overflow:hidden;text-align:center;}
+.deco1{position:absolute;top:-30px;left:-30px;width:110px;height:110px;border-radius:50%;pointer-events:none;}
+.deco2{position:absolute;bottom:-20px;right:-20px;width:75px;height:75px;border-radius:50%;pointer-events:none;}
+.l-icon{font-size:40px;margin-bottom:6px;position:relative;z-index:1;}
+.l-title{color:#fff;font-size:26px;font-weight:800;position:relative;z-index:1;margin-bottom:4px;font-family:'Amiri',serif;}
+.l-sub{font-size:12px;position:relative;z-index:1;}
+.l-badge{margin-top:10px;display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;position:relative;z-index:1;font-weight:700;}
+/* CARD */
+.card{background:rgba(255,255,255,.97);border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 20px rgba(0,0,0,.2);animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.card-head{padding:11px 16px;display:flex;align-items:center;justify-content:space-between;}
+.card-head h3{color:#fff;font-size:14px;font-weight:800;}
+.cdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.card-body{padding:14px 16px;}
+/* LISTS */
+.slist{list-style:none;}
+.slist li{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;color:#1e293b;line-height:1.85;}
+.slist li:last-child{border-bottom:none;}
+.dot{min-width:8px;height:8px;border-radius:50%;margin-top:7px;flex-shrink:0;display:inline-block;}
+/* DEF BOX */
+.def-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #93c5fd;border-radius:12px;padding:13px 15px;margin-bottom:10px;}
+.def-title{font-size:11px;font-weight:800;color:#1e40af;margin-bottom:5px;letter-spacing:1px;}
+.def-text{font-size:13.5px;color:#1e3a5f;line-height:1.9;}
+/* FORMULA */
+.fbox{background:linear-gradient(135deg,#1e293b,#0f172a);color:#7dd3fc;padding:11px 16px;border-radius:10px;font-size:15px;font-weight:800;text-align:center;direction:ltr;margin:8px 0;}
+.flabel{font-size:11px;font-weight:800;color:#64748b;margin-bottom:3px;text-align:center;}
+/* TABLE */
+.mt{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;margin:8px 0;font-size:13px;}
+.mt th{padding:9px 10px;text-align:center;color:#fff;font-weight:800;}
+.mt td{padding:8px 10px;text-align:center;border-bottom:1px solid #f1f5f9;color:#1e293b;line-height:1.7;}
+.mt tr:last-child td{border-bottom:none;}
+/* JOURNAL */
+.jt{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;}
+.jt th{padding:8px 10px;color:#fff;font-size:11px;font-weight:800;}
+.jt td{padding:7px 10px;border-bottom:1px solid #f1f5f9;color:#1e293b;vertical-align:top;}
+.jt .acc{font-family:monospace;font-weight:800;color:#3b82f6;}
+.jt .deb{text-align:right;padding-right:10px;}
+.jt .cre{text-align:right;padding-right:28px;color:#0369a1;}
+.jt .amt{text-align:center;font-weight:800;font-family:monospace;color:#166534;}
+.jt .dt{background:#f0fdf4;color:#166534;font-weight:800;text-align:center;font-size:11px;}
+/* TIP / WARN */
+.tip{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #6ee7b7;border-radius:10px;padding:11px 13px;margin:8px 0;display:flex;gap:9px;align-items:flex-start;}
+.warn{background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;padding:11px 13px;margin:8px 0;display:flex;gap:9px;align-items:flex-start;}
+.bicon{font-size:18px;flex-shrink:0;}
+.btext{font-size:13px;line-height:1.85;color:#1e293b;}
+/* SUBLABEL */
+.slbl{font-weight:800;font-size:11px;padding:3px 10px;border-radius:7px;margin-bottom:6px;display:inline-block;}
+/* STEPS */
+.steprow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f5f9;}
+.steprow:last-child{border-bottom:none;}
+.stepn{min-width:30px;height:30px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stepb{font-size:13px;color:#1e293b;line-height:1.85;}
+.stept{font-weight:800;margin-bottom:1px;}
+/* FOOTER */
+.footer{text-align:center;margin:16px auto 0;padding:12px;max-width:820px;background:rgba(255,255,255,.05);border-radius:12px;border:1px solid rgba(251,191,36,.2);}
+.footer .q{color:#fbbf24;font-family:'Amiri',serif;font-size:16px;margin-bottom:3px;}
+.footer .cr{color:#64748b;font-size:11px;}
+@media(max-width:500px){.l-title{font-size:20px;}.header h1{font-size:17px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="badge">✦ السنة الثانية ثانوي — شعبة تسيير واقتصاد — الجزائر ✦</div>
+  <h1>📒 التسيير المحاسبي والمالي — الوحدات 11 إلى 14</h1>
+  <div class="sub">وسائل الدفع الأجل • التثبيتات • الاهتلاك • محاسبة التسيير — 2025/2026</div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="content" id="main"></div>
+<div class="footer" style="margin:16px 14px 0;">
+  <div class="q">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</div>
+  <div class="cr">ملخص التسيير المحاسبي والمالي — 2AS الجزائر 2025/2026</div>
+</div>
+
+<script>
+const C = {
+  u11:{color:"#1a3a4a",accent:"#38bdf8",light:"#f0f9ff"},
+  u12:{color:"#1a3a2e",accent:"#34d399",light:"#ecfdf5"},
+  u13:{color:"#3d1a1a",accent:"#f59e0b",light:"#fffbeb"},
+  u14:{color:"#2d1b4e",accent:"#a78bfa",light:"#f3f0ff"}
+};
+
+const lessons = [
+// ============================================================
+// UNIT 11
+// ============================================================
+{
+  id:1, tab:"و11 — وسائل الدفع الأجل", icon:"📜", key:"u11",
+  title:"وسائل الدفع الأجل", subtitle:"Les Effets de Commerce",
+  html: `
+  <div class="def-box">
+    <div class="def-title">📖 تعريف</div>
+    <div class="def-text">وسائل الدفع الأجل (الأوراق التجارية) هي مستندات كتابية تستخدم كبديل عن النقود لتسوية الحقوق والوفاء بالالتزامات في المعاملات التجارية عند <strong>غياب السيولة النقدية</strong>، وتتميز بحماية قانونية وقابلية التداول.</div>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <div class="slbl" style="background:#dbeafe;color:#1e40af;">النوع الأول — الكمبيالة (Lettre de Change)</div>
+    <ul class="slist">
+      <li><span class="dot" style="background:#38bdf8"></span>صك يُحرره الدائن (البائع = الساحب) ويأمر فيه المدين (المشتري = المسحوب عليه) بدفع مبلغ معين في تاريخ محدد لشخص ثالث (المستفيد)</li>
+      <li><span class="dot" style="background:#38bdf8"></span><strong>أطرافها ثلاثة:</strong> الساحب (البائع/الدائن) — المسحوب عليه (المشتري/المدين) — المستفيد</li>
+      <li><span class="dot" style="background:#38bdf8"></span>تحتاج إلى <strong>قبول</strong> من المسحوب عليه بالتوقيع عليها</li>
+    </ul>
+  </div>
+  <div style="margin-bottom:12px;">
+    <div class="slbl" style="background:#dcfce7;color:#166534;">النوع الثاني — السند لأمر (Billet à Ordre)</div>
+    <ul class="slist">
+      <li><span class="dot" style="background:#34d399"></span>صك يُحرره المدين (المشتري) ويتعهد فيه بدفع مبلغ معين في تاريخ محدد للدائن (البائع = المستفيد)</li>
+      <li><span class="dot" style="background:#34d399"></span><strong>طرفان فقط:</strong> المتعهد (المدين/المشتري) — المستفيد (البائع/الدائن)</li>
+      <li><span class="dot" style="background:#34d399"></span>لا يحتاج قبولاً لأن المدين هو من أنشأه</li>
+    </ul>
+  </div>
+
+  <table class="mt">
+    <thead><tr style="background:#1a3a4a"><th>وجه المقارنة</th><th>الكمبيالة</th><th>السند لأمر</th></tr></thead>
+    <tbody>
+      <tr style="background:#f0f9ff"><td><strong>مَن يُنشئه</strong></td><td>الدائن (البائع)</td><td>المدين (المشتري)</td></tr>
+      <tr><td><strong>طبيعته</strong></td><td>أمر بالدفع</td><td>تعهد بالدفع</td></tr>
+      <tr style="background:#f0f9ff"><td><strong>القبول</strong></td><td>يحتاج توقيع المدين</td><td>لا يحتاج قبولاً</td></tr>
+      <tr><td><strong>الأطراف</strong></td><td>3 أطراف</td><td>طرفان</td></tr>
+    </tbody>
+  </table>
+
+  <div class="slbl" style="background:#dbeafe;color:#1e40af;margin-top:10px;">🔑 الحسابات المستعملة (حسب SCF)</div>
+  <table class="mt">
+    <thead><tr style="background:#1a3a4a"><th>رقم الحساب</th><th>اسم الحساب</th><th>من منظور</th></tr></thead>
+    <tbody>
+      <tr style="background:#f0f9ff"><td class="acc" style="font-family:monospace;font-weight:800;color:#0369a1;">413</td><td>أوراق القبض (Effets à recevoir)</td><td>المورد / البائع (الدائن)</td></tr>
+      <tr><td class="acc" style="font-family:monospace;font-weight:800;color:#dc2626;">403</td><td>أوراق الدفع (Effets à payer)</td><td>الزبون / المشتري (المدين)</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><div class="bicon">💡</div><div class="btext">الورقة التجارية <strong>أوراق قبض (413)</strong> بالنسبة للبائع لأنه سيقبض قيمتها — وهي <strong>أوراق دفع (403)</strong> بالنسبة للمشتري لأنه سيدفعها.</div></div>
+
+  <div class="slbl" style="background:#dbeafe;color:#1e40af;margin-top:10px;">📓 القيود المحاسبية</div>
+  <div style="font-weight:800;font-size:12px;color:#1a3a4a;margin:8px 0 4px;">① عند إنشاء الورقة التجارية — يومية المورد (البائع / الدائن)</div>
+  <table class="jt">
+    <thead><tr style="background:#1a3a4a"><th>الحساب</th><th style="text-align:right;padding-right:10px;">البيان</th><th>مدين</th><th>دائن</th></tr></thead>
+    <tbody>
+      <tr><td class="acc">4130</td><td class="deb">ح/ أوراق القبض في الحافظة</td><td class="amt">×××</td><td></td></tr>
+      <tr><td class="acc">411</td><td class="cre">ح/ الزبائن</td><td></td><td class="amt">×××</td></tr>
+      <tr class="dt"><td colspan="4">استلام الكمبيالة رقم... أو سند لأمر رقم...</td></tr>
+    </tbody>
+  </table>
+  <div style="font-weight:800;font-size:12px;color:#1a3a4a;margin:8px 0 4px;">② عند إنشاء الورقة التجارية — يومية الزبون (المشتري / المدين)</div>
+  <table class="jt">
+    <thead><tr style="background:#1a3a4a"><th>الحساب</th><th style="text-align:right;padding-right:10px;">البيان</th><th>مدين</th><th>دائن</th></tr></thead>
+    <tbody>
+      <tr><td class="acc">40x</td><td class="deb">ح/ الموردون</td><td class="amt">×××</td><td></td></tr>
+      <tr><td class="acc">403</td><td class="cre">ح/ أوراق الدفع</td><td></td><td class="amt">×××</td></tr>
+      <tr class="dt"><td colspan="4">قبول الكمبيالة رقم... أو سند لأمر رقم...</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><div class="bicon">⚠️</div><div class="btext">تُسجَّل الورقة التجارية في <strong>ح/413</strong> عند المورد و <strong>ح/403</strong> عند الزبون. لا تُخطئ في الجهة!</div></div>
+  `
+},
+// ============================================================
+// UNIT 12
+// ============================================================
+{
+  id:2, tab:"و12 — مدخل التثبيتات", icon:"🏭", key:"u12",
+  title:"مدخل حول التثبيتات", subtitle:"Introduction aux Immobilisations",
+  html: `
+  <div class="def-box">
+    <div class="def-title">📖 تعريف التثبيتات</div>
+    <div class="def-text">التثبيتات (Les Immobilisations) هي الأصول غير الجارية التي تقتنيها المؤسسة لاستخدامها في نشاطها لأكثر من دورة مالية واحدة (أكثر من سنة)، ولا تُقتنى بهدف إعادة البيع.</div>
+  </div>
+
+  <div class="slbl" style="background:#dcfce7;color:#166534;">أنواع التثبيتات — حسب النظام المحاسبي المالي SCF</div>
+  <table class="mt">
+    <thead><tr style="background:#1a3a2e"><th>رقم الحساب</th><th>النوع</th><th>أمثلة</th></tr></thead>
+    <tbody>
+      <tr style="background:#ecfdf5"><td colspan="3" style="font-weight:800;color:#1a3a2e;text-align:right;">الصنف 2 — التثبيتات غير المادية (المعنوية) — ح/20</td></tr>
+      <tr><td style="font-family:monospace;font-weight:800;color:#0369a1;">204</td><td>برمجيات المعلوماتية</td><td>برنامج محاسبي، تطبيق</td></tr>
+      <tr style="background:#ecfdf5"><td style="font-family:monospace;font-weight:800;color:#0369a1;">205</td><td>الامتيازات، البراءات، الرخص، العلامات</td><td>براءة اختراع، علامة تجارية</td></tr>
+      <tr><td style="font-family:monospace;font-weight:800;color:#0369a1;">207</td><td>فارق الشراء (Goodwill)</td><td>شهرة المحل</td></tr>
+      <tr style="background:#ecfdf5"><td colspan="3" style="font-weight:800;color:#1a3a2e;text-align:right;">التثبيتات المادية (العينية) — ح/21</td></tr>
+      <tr><td style="font-family:monospace;font-weight:800;color:#dc2626;">211</td><td>القطع الأرضية</td><td>أرض المصنع، القطع الزراعية</td></tr>
+      <tr style="background:#ecfdf5"><td style="font-family:monospace;font-weight:800;color:#dc2626;">213</td><td>البناءات</td><td>المصانع، المكاتب، المستودعات</td></tr>
+      <tr><td style="font-family:monospace;font-weight:800;color:#dc2626;">215</td><td>التركيبات التقنية والمعدات الصناعية</td><td>آلات الإنتاج، أدوات العمل</td></tr>
+      <tr style="background:#ecfdf5"><td style="font-family:monospace;font-weight:800;color:#dc2626;">218</td><td>التثبيتات المادية الأخرى</td><td>سيارات، حاسوب، أثاث</td></tr>
+      <tr><td colspan="3" style="font-weight:800;color:#1a3a2e;text-align:right;">التثبيتات الجاري إنجازها — ح/23</td></tr>
+      <tr style="background:#ecfdf5"><td style="font-family:monospace;font-weight:800;color:#6366f1;">232</td><td>التثبيتات المادية الجاري إنجازها</td><td>مشروع بناء لم يكتمل</td></tr>
+      <tr><td colspan="3" style="font-weight:800;color:#1a3a2e;text-align:right;">التثبيتات المالية — ح/26 و27</td></tr>
+      <tr style="background:#ecfdf5"><td style="font-family:monospace;font-weight:800;color:#7c3aed;">261</td><td>سندات المساهمة</td><td>مشاركة في شركة أخرى</td></tr>
+      <tr><td style="font-family:monospace;font-weight:800;color:#7c3aed;">274</td><td>القروض الممنوحة</td><td>قروض للزبائن أو الموظفين</td></tr>
+    </tbody>
+  </table>
+
+  <div class="slbl" style="background:#dcfce7;color:#166534;margin-top:10px;">📓 قيد اقتناء تثبيت بالشراء</div>
+  <table class="jt">
+    <thead><tr style="background:#1a3a2e"><th>الحساب</th><th style="text-align:right;padding-right:10px;">البيان</th><th>مدين</th><th>دائن</th></tr></thead>
+    <tbody>
+      <tr><td class="acc">21x</td><td class="deb">ح/ التثبيتات المادية (حسب النوع)</td><td class="amt">×××</td><td></td></tr>
+      <tr><td class="acc">44562</td><td class="deb">ح/ TVA قابلة للتحصيل (إن وجدت)</td><td class="amt">×××</td><td></td></tr>
+      <tr><td class="acc">404</td><td class="cre">ح/ موردو التثبيتات</td><td></td><td class="amt">×××</td></tr>
+      <tr class="dt"><td colspan="4">اقتناء [نوع التثبيت] حسب الفاتورة رقم...</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><div class="bicon">💡</div><div class="btext"><strong>انتبه:</strong> مورد التثبيتات يُسجّل في <strong>ح/404</strong> وليس ح/401. هذا خطأ شائع!</div></div>
+
+  <div class="slbl" style="background:#dcfce7;color:#166534;">⭐ ملاحظات مهمة</div>
+  <ul class="slist">
+    <li><span class="dot" style="background:#34d399"></span>الأراضي <strong>لا تُهتلك</strong> لأنها لا تفقد قيمتها مع الزمن (إلا في حالات استثنائية كالمقالع)</li>
+    <li><span class="dot" style="background:#34d399"></span>التثبيتات الجارية إنجازها <strong>لا تُهتلك</strong> حتى تكتمل وتُدرج في الخدمة</li>
+    <li><span class="dot" style="background:#34d399"></span>التثبيتات المالية <strong>لا تُهتلك</strong> — لكن قد تتأثر بخسائر القيمة</li>
+    <li><span class="dot" style="background:#34d399"></span>تُقيَّم التثبيتات عند الاقتناء بـ <strong>تكلفة الشراء</strong> = سعر الشراء + مصاريف الاقتناء</li>
+  </ul>
+  `
+},
+// ============================================================
+// UNIT 13
+// ============================================================
+{
+  id:3, tab:"و13 — اهتلاك التثبيتات", icon:"📉", key:"u13",
+  title:"اهتلاك التثبيتات", subtitle:"Les Amortissements",
+  html: `
+  <div class="def-box">
+    <div class="def-title">📖 تعريف الاهتلاك</div>
+    <div class="def-text">الاهتلاك هو <strong>التوزيع النظامي للمبلغ المهتلك</strong> من التثبيت على مدة منفعته المقدرة. ويعكس اقتصادياً <strong>استهلاك المنافع الاقتصادية</strong> التي يُدرّها التثبيت، وهو عبء يؤثر على نتيجة الدورة بالنقصان.</div>
+  </div>
+
+  <div class="slbl" style="background:#fef3c7;color:#92400e;">🔢 المصطلحات الأساسية</div>
+  <table class="mt">
+    <thead><tr style="background:#3d1a1a"><th>المصطلح</th><th>المعنى / الحساب</th></tr></thead>
+    <tbody>
+      <tr style="background:#fffbeb"><td><strong>قاعدة الاهتلاك</strong></td><td>= تكلفة الاقتناء (القيمة الأصلية)</td></tr>
+      <tr><td><strong>مدة المنفعة</strong></td><td>عدد السنوات التي سيستعمل فيها التثبيت</td></tr>
+      <tr style="background:#fffbeb"><td><strong>معدل الاهتلاك</strong></td><td>= 100 ÷ مدة المنفعة</td></tr>
+      <tr><td><strong>قسط الاهتلاك (Aₙ)</strong></td><td>= قاعدة الاهتلاك × معدل الاهتلاك</td></tr>
+      <tr style="background:#fffbeb"><td><strong>الاهتلاك المتراكم</strong></td><td>= مجموع أقساط الاهتلاك من بداية الاقتناء</td></tr>
+      <tr><td><strong>القيمة الصافية المحاسبية VNC</strong></td><td>= القيمة الأصلية − الاهتلاك المتراكم</td></tr>
+    </tbody>
+  </table>
+
+  <div class="slbl" style="background:#fef3c7;color:#92400e;margin-top:10px;">📐 قوانين الاهتلاك الخطي (الثابت)</div>
+  <div class="flabel">معدل الاهتلاك</div>
+  <div class="fbox">t = 100 ÷ n &nbsp;&nbsp;&nbsp;(n = مدة المنفعة بالسنوات)</div>
+  <div class="flabel">قسط الاهتلاك السنوي</div>
+  <div class="fbox">Aₙ = VO × t %</div>
+  <div class="flabel">القيمة الصافية المحاسبية</div>
+  <div class="fbox">VNC = VO − Σ Aₙ</div>
+
+  <div class="slbl" style="background:#fef3c7;color:#92400e;margin-top:10px;">📊 شكل جدول الاهتلاك</div>
+  <table class="mt">
+    <thead><tr style="background:#3d1a1a"><th>التاريخ</th><th>قاعدة الاهتلاك (VO)</th><th>قسط الاهتلاك (Aₙ)</th><th>الاهتلاك المتراكم</th><th>VNC</th></tr></thead>
+    <tbody>
+      <tr style="background:#fffbeb"><td>31/12/N</td><td>VO</td><td>VO × t%</td><td>Aₙ</td><td>VO − Aₙ</td></tr>
+      <tr><td>31/12/N+1</td><td>VO</td><td>VO × t%</td><td>2×Aₙ</td><td>VO − 2Aₙ</td></tr>
+      <tr style="background:#fffbeb"><td>...</td><td>VO</td><td>VO × t%</td><td>...</td><td>...</td></tr>
+      <tr><td>آخر سنة</td><td>VO</td><td>VO × t%</td><td>VO</td><td style="color:#dc2626;font-weight:800;">0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="slbl" style="background:#fef3c7;color:#92400e;margin-top:10px;">📓 القيد المحاسبي — يُسجَّل في نهاية السنة (31/12/N)</div>
+  <table class="jt">
+    <thead><tr style="background:#3d1a1a"><th>الحساب</th><th style="text-align:right;padding-right:10px;">البيان</th><th>مدين</th><th>دائن</th></tr></thead>
+    <tbody>
+      <tr><td class="acc">681</td><td class="deb">ح/ مخصصات الاهتلاك والمؤونات وخسائر القيمة للأصول غير الجارية</td><td class="amt">Aₙ</td><td></td></tr>
+      <tr><td class="acc">281</td><td class="cre">ح/ اهتلاك التثبيتات العينية <br><small style="color:#64748b">(أو 280 للتثبيتات المعنوية)</small></td><td></td><td class="amt">Aₙ</td></tr>
+      <tr class="dt"><td colspan="4">تسجيل قسط اهتلاك [نوع التثبيت] لسنة N</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:10px;" class="slbl" style="background:#fef3c7;color:#92400e;">✏️ مثال محلول</div>
+  <div class="def-box" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d;">
+    <div class="def-title">📝 مثال: اقتنت مؤسسة سيارة بتكلفة 600.000 دج في 01/01/N — مدة المنفعة 5 سنوات — الاهتلاك الخطي</div>
+    <div class="def-text">
+      <strong>① معدل الاهتلاك:</strong> t = 100 ÷ 5 = <strong>20%</strong><br>
+      <strong>② قسط الاهتلاك السنوي:</strong> Aₙ = 600.000 × 20% = <strong>120.000 دج</strong><br><br>
+      <table class="mt" style="margin-top:6px;">
+        <thead><tr style="background:#3d1a1a"><th>التاريخ</th><th>قاعدة الاهتلاك</th><th>قسط Aₙ</th><th>مجموع الاهتلاك</th><th>VNC</th></tr></thead>
+        <tbody>
+          <tr style="background:#fffbeb"><td>31/12/N</td><td>600.000</td><td>120.000</td><td>120.000</td><td>480.000</td></tr>
+          <tr><td>31/12/N+1</td><td>600.000</td><td>120.000</td><td>240.000</td><td>360.000</td></tr>
+          <tr style="background:#fffbeb"><td>31/12/N+2</td><td>600.000</td><td>120.000</td><td>360.000</td><td>240.000</td></tr>
+          <tr><td>31/12/N+3</td><td>600.000</td><td>120.000</td><td>480.000</td><td>120.000</td></tr>
+          <tr style="background:#fffbeb"><td>31/12/N+4</td><td>600.000</td><td>120.000</td><td>600.000</td><td style="color:#dc2626;font-weight:800;">0</td></tr>
+        </tbody>
+      </table>
+      <strong>القيد المحاسبي في 31/12/N:</strong><br>
+      مدين: ح/681 — 120.000 دج<br>
+      دائن: ح/281 — 120.000 دج
+    </div>
+  </div>
+
+  <div class="warn"><div class="bicon">⚠️</div><div class="btext">
+    <strong>الحسابات المستعملة:</strong><br>
+    ح/<strong>681</strong> = مخصصات الاهتلاك للأصول غير الجارية (جانب <strong>الأعباء</strong>) — دائماً مدين<br>
+    ح/<strong>281</strong> = اهتلاك التثبيتات العينية (تثبيتات مادية) — دائماً دائن<br>
+    ح/<strong>280</strong> = اهتلاك التثبيتات المعنوية (غير مادية) — دائماً دائن
+  </div></div>
+  `
+},
+// ============================================================
+// UNIT 14
+// ============================================================
+{
+  id:4, tab:"و14 — محاسبة التسيير", icon:"📊", key:"u14",
+  title:"مدخل حول محاسبة التسيير", subtitle:"Introduction à la Comptabilité de Gestion",
+  html: `
+  <div class="def-box">
+    <div class="def-title">📖 تعريف محاسبة التسيير</div>
+    <div class="def-text">محاسبة التسيير (Comptabilité de Gestion) هي <strong>مجموعة من الطرق التي تسمح بتحليل محتوى ومكونات تكاليف المؤسسة</strong> من أجل تحقيق أهداف داخلية كمعرفة تكلفة كل منتج، واتخاذ قرارات التسيير المناسبة. وتُعرف أيضاً بـ: <em>المحاسبة التحليلية أو محاسبة التكاليف</em>.</div>
+  </div>
+
+  <div class="slbl" style="background:#ede9fe;color:#5b21b6;">🔍 لماذا ظهرت محاسبة التسيير؟</div>
+  <ul class="slist">
+    <li><span class="dot" style="background:#a78bfa"></span>المحاسبة المالية تُعطي صورة <strong>إجمالية</strong> عن نتيجة المؤسسة ككل دون تفصيل حسب كل منتج أو قسم</li>
+    <li><span class="dot" style="background:#a78bfa"></span>المسيّر يحتاج إلى معرفة <strong>تكلفة كل منتج على حدة</strong> لاتخاذ قرارات مناسبة</li>
+    <li><span class="dot" style="background:#a78bfa"></span>المحاسبة المالية تُصنّف الأعباء <strong>حسب طبيعتها</strong>، بينما يحتاج المسيّر لتصنيفها <strong>حسب المنتج</strong></li>
+    <li><span class="dot" style="background:#a78bfa"></span>هدفها الرئيسي: <strong>تحليل مردودية كل منتج</strong> ومدى مساهمته في نتيجة نشاط المؤسسة</li>
+  </ul>
+
+  <div class="slbl" style="background:#ede9fe;color:#5b21b6;margin-top:10px;">📊 الفرق بين المحاسبة المالية ومحاسبة التسيير</div>
+  <table class="mt">
+    <thead><tr style="background:#2d1b4e"><th>وجه المقارنة</th><th>المحاسبة المالية</th><th>محاسبة التسيير</th></tr></thead>
+    <tbody>
+      <tr style="background:#f3f0ff"><td><strong>الهدف</strong></td><td>معرفة الوضع المالي للمؤسسة</td><td>تحليل التكاليف واتخاذ القرارات</td></tr>
+      <tr><td><strong>المستعمِل</strong></td><td>خارجي (بنوك، إدارة الضرائب)</td><td>داخلي (مسيّرو المؤسسة)</td></tr>
+      <tr style="background:#f3f0ff"><td><strong>التصنيف</strong></td><td>حسب طبيعة الأعباء</td><td>حسب المنتج أو القسم</td></tr>
+      <tr><td><strong>النتيجة</strong></td><td>نتيجة إجمالية للمؤسسة</td><td>نتيجة كل منتج على حدة</td></tr>
+      <tr style="background:#f3f0ff"><td><strong>الإلزام</strong></td><td>إلزامي قانونياً</td><td>اختياري (حسب احتياج المؤسسة)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="slbl" style="background:#ede9fe;color:#5b21b6;margin-top:10px;">🔑 أهداف محاسبة التسيير</div>
+  <ul class="slist">
+    <li><span class="dot" style="background:#a78bfa"></span>تحديد <strong>تكلفة الإنتاج وسعر التكلفة</strong> لكل منتج</li>
+    <li><span class="dot" style="background:#a78bfa"></span>تكوين نظام لقياس <strong>النجاعة الاقتصادية</strong> للمؤسسة</li>
+    <li><span class="dot" style="background:#a78bfa"></span>مراقبة ومقارنة التكاليف الفعلية بالتكاليف التقديرية</li>
+    <li><span class="dot" style="background:#a78bfa"></span>المساعدة في <strong>اتخاذ القرارات</strong> كتسعير المنتجات وتحديد برنامج الإنتاج</li>
+  </ul>
+
+  <div class="slbl" style="background:#ede9fe;color:#5b21b6;margin-top:10px;">📂 أنواع الأعباء في محاسبة التسيير</div>
+  <div style="margin-bottom:10px;">
+    <div class="slbl" style="background:#dbeafe;color:#1e40af;">① الأعباء المباشرة (Charges directes)</div>
+    <ul class="slist">
+      <li><span class="dot" style="background:#3b82f6"></span>هي الأعباء التي تُحمَّل <strong>مباشرةً</strong> على تكلفة منتج معين دون الحاجة إلى توزيع</li>
+      <li><span class="dot" style="background:#3b82f6"></span>أمثلة: المواد الأولية المستعملة في الإنتاج، أجر العامل المباشر في الإنتاج</li>
+    </ul>
+  </div>
+  <div>
+    <div class="slbl" style="background:#fce7f3;color:#9d174d;">② الأعباء غير المباشرة (Charges indirectes)</div>
+    <ul class="slist">
+      <li><span class="dot" style="background:#ec4899"></span>هي الأعباء <strong>المشتركة</strong> بين عدة منتجات أو أقسام، ولا يمكن تحميلها مباشرةً لمنتج واحد</li>
+      <li><span class="dot" style="background:#ec4899"></span>تحتاج إلى <strong>جدول توزيع</strong> لتحميلها على التكاليف</li>
+      <li><span class="dot" style="background:#ec4899"></span>أمثلة: أعباء الصيانة للآلات، أعباء الإدارة العامة، أعباء الإيجار</li>
+    </ul>
+  </div>
+
+  <div class="tip"><div class="bicon">💡</div><div class="btext">
+    <strong>مراحل حساب سعر التكلفة (بالترتيب):</strong><br>
+    ① تكلفة الشراء = سعر الشراء + أعباء الشراء<br>
+    ② تكلفة الإنتاج = تكلفة المواد المستهلكة + أعباء التحويل<br>
+    ③ سعر التكلفة = تكلفة الإنتاج + أعباء التوزيع
+  </div></div>
+  `
+}
+];
+
+let active = 0;
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = lessons.map((l,i)=>{
+    const c = C[l.key];
+    return `<button class="tab ${i===active?'active':''}" onclick="go(${i})"
+      style="${i===active?`background:linear-gradient(135deg,${c.accent},${c.color});box-shadow:0 4px 14px ${c.accent}44;`:''}"
+    >${l.icon} ${l.tab}</button>`;
+  }).join('');
+}
+
+function renderLesson(){
+  const l = lessons[active];
+  const c = C[l.key];
+  document.getElementById('main').innerHTML = `
+    <div class="lhead" style="background:linear-gradient(135deg,${c.color},${c.color}dd);box-shadow:0 8px 32px ${c.accent}33;">
+      <div class="deco1" style="background:${c.accent}22;"></div>
+      <div class="deco2" style="background:${c.accent}15;"></div>
+      <div class="l-icon">${l.icon}</div>
+      <div class="l-title">${l.title}</div>
+      <div class="l-sub" style="color:${c.accent}">${l.subtitle}</div>
+      <div class="l-badge" style="background:${c.accent}33;border:1px solid ${c.accent}55;color:${c.accent};">📘 الوحدة ${l.id+10} من 14</div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="background:linear-gradient(90deg,${c.color}f5,${c.color}bb);">
+        <h3>📚 محتوى الوحدة</h3>
+        <div class="cdot" style="background:${c.accent}"></div>
+      </div>
+      <div class="card-body">${l.html}</div>
+    </div>
+  `;
+}
+
+function go(i){
+  active=i;
+  renderTabs();
+  renderLesson();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+renderTabs();
+renderLesson();
+</script>
+</body>
+</html>
